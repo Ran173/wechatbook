@@ -1,0 +1,33 @@
+<scroll-view class="help-page" scroll-y>
+  <view class="section"><view class="section-title">📖 如何添加书籍</view>
+    <view class="section-body"><text>1. 在书架页点击右下角的 + 按钮</text>
+    <text>2. 从微信聊天记录中选择 .txt 格式的电子书</text>
+    <text>3. 应用会自动识别编码并解析章节</text></view></view>
+  <view class="section"><view class="section-title">📚 书架管理</view>
+    <view class="section-body"><text>· 点击书籍封面即可开始阅读</text>
+    <text>· 在搜索框输入书名可快速查找</text>
+    <text>· 长按书籍封面可删除并清理空间</text></view></view>
+  <view class="section"><view class="section-title">📋 目录导航</view>
+    <view class="section-body"><text>· 点击状态栏 📋 图标调出章节目录</text>
+    <text>· 点击任意章节直接跳转</text>
+    <text>· 当前章节标记为"当前"</text></view></view>
+  <view class="section"><view class="section-title">📜 滚动模式（默认）</view>
+    <view class="section-body"><text>· 上下滑动自由阅读</text>
+    <text>· 底部按钮切换章节</text>
+    <text>· 顶部紫色进度条显示全书进度</text></view></view>
+  <view class="section"><view class="section-title">📖 翻页模式</view>
+    <view class="section-body"><text>· 点击左侧翻上页，右侧翻下页</text>
+    <text>· 左右滑动也可翻页</text>
+    <text>· 中间点击显示状态栏</text></view></view>
+  <view class="section"><view class="section-title">⚙️ 阅读设置</view>
+    <view class="section-body"><text>· 右下角 ⚙ 按钮或状态栏 ⚙ 图标打开设置</text>
+    <text>· 字体大小 12-32px · 行间距 1.2-2.8 倍</text>
+    <text>· 翻页方式：滚动/翻页</text>
+    <text>· 背景色：米白/浅绿/粉色/暗黑/浅蓝</text></view></view>
+  <view class="section"><view class="section-title">💾 进度与隐私</view>
+    <view class="section-body"><text>· 右下角百分比显示全书阅读进度</text>
+    <text>· 顶部紫色进度条实时反馈位置</text>
+    <text>· 退出自动保存，再次打开直接续读</text>
+    <text>· 所有数据仅存手机本地，不上传</text></view></view>
+  <view class="footer"><text>WXbook · 简洁纯粹的微信阅读器</text></view>
+</scroll-view>

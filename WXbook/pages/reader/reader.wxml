@@ -1,0 +1,77 @@
+<view class="reader" style="background:{{bgColor}}">
+
+  <view class="progress-bar"><view class="progress-fill" style="width:{{progressPct}}%"></view></view>
+
+  <!-- 上下滑动：全文连续 -->
+  <scroll-view wx:if="{{pageMode==='scroll'}}" class="content-scroll" scroll-y enhanced show-scrollbar="{{false}}" scroll-top="{{scrollTop}}" bindscroll="onScroll" bindtouchstart="onTouchStart" bindtouchend="onScrollTouchEnd" scroll-with-animation>
+    <view class="text-content" style="font-size:{{fontSize}}px;line-height:{{lineHeight}};">
+      <block wx:for="{{chapters}}" wx:key="*this" wx:for-index="ci">
+        <view class="ch-title">{{item.title}}</view>
+        <text>{{item.content}}</text>
+        <view class="ch-gap" wx:if="{{ci < chapters.length - 1}}"></view>
+      </block>
+    </view>
+    <view class="scroll-bottom-pad"></view>
+  </scroll-view>
+
+  <!-- 左右翻页 -->
+  <block wx:if="{{pageMode==='paged'}}">
+    <view class="content-paged" style="font-size:{{fontSize}}px;line-height:{{lineHeight}};" bindtouchstart="onTouchStart" bindtouchend="onTouchEnd">
+      <view class="chapter-title">{{chapters[currentChapter].title}}</view>
+      <view class="paged-text"><text>{{currentPageText}}</text></view>
+    </view>
+    <view class="tap-left" bindtap="prevPage"></view>
+    <view class="tap-right" bindtap="nextPage"></view>
+    <view class="tap-center" bindtap="toggleSettings"></view>
+    <view class="page-indicator">{{currentPage+1}}/{{totalPages}} · {{progressPct}}%</view>
+  </block>
+
+  <view class="pct-badge" wx:if="{{pageMode==='scroll' && !showSettings}}">{{progressPct}}%</view>
+
+  <!-- 设置面板 -->
+  <view class="panel-mask" wx:if="{{showSettings}}" bindtap="toggleSettings"></view>
+  <view class="settings-panel" wx:if="{{showSettings}}">
+    <view class="setting-row toc-entry" bindtap="openTocFromSettings">
+      <text class="setting-label">📋 目录</text>
+      <text class="setting-val">{{chapters.length}}章</text>
+    </view>
+    <view class="setting-row">
+      <text class="setting-label">字体大小</text>
+      <view class="setting-control"><button class="btn-sm" bindtap="decreaseFont">A-</button><text class="setting-val">{{fontSize}}</text><button class="btn-sm" bindtap="increaseFont">A+</button></view>
+    </view>
+    <view class="setting-row">
+      <text class="setting-label">行间距</text>
+      <view class="setting-control"><button class="btn-sm" bindtap="decreaseLineHeight">窄</button><text class="setting-val">{{lineHeight}}</text><button class="btn-sm" bindtap="increaseLineHeight">宽</button></view>
+    </view>
+    <view class="setting-row">
+      <text class="setting-label">翻页方式</text>
+      <view class="setting-control"><button class="btn-sm {{pageMode==='scroll'?'active':''}}" bindtap="setScrollMode">上下滑动</button><button class="btn-sm {{pageMode==='paged'?'active':''}}" bindtap="setPagedMode">左右翻页</button></view>
+    </view>
+    <view class="setting-row">
+      <text class="setting-label">阅读背景</text>
+      <view class="setting-control colors">
+        <view class="color-dot" style="background:#f5f0e8;" bindtap="setBg" data-bg="#f5f0e8"></view>
+        <view class="color-dot" style="background:#e8f4e8;" bindtap="setBg" data-bg="#e8f4e8"></view>
+        <view class="color-dot" style="background:#fce4ec;" bindtap="setBg" data-bg="#fce4ec"></view>
+        <view class="color-dot" style="background:#2c2c2c;" bindtap="setBg" data-bg="#2c2c2c"></view>
+        <view class="color-dot" style="background:#e3f2fd;" bindtap="setBg" data-bg="#e3f2fd"></view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 目录面板 -->
+  <view class="panel-mask" wx:if="{{showToc}}" bindtap="toggleToc"></view>
+  <view class="toc-panel" wx:if="{{showToc}}">
+    <view class="panel-header">
+      <text class="panel-title">目录 (共{{chapters.length}}章)</text>
+      <text class="panel-close" bindtap="toggleToc">✕</text>
+    </view>
+    <scroll-view class="toc-list" scroll-y>
+      <view class="toc-item {{idx===currentChapter?'active':''}}" wx:for="{{chapters}}" wx:key="*this" wx:for-index="idx" bindtap="jumpChapter" data-idx="{{idx}}">
+        <text class="toc-idx">{{idx+1}}</text>
+        <text class="toc-title">{{item.title}}</text>
+        <text class="toc-cur" wx:if="{{idx===currentChapter}}">当前</text>
+      </view>
+    </scroll-view>
+  </view>
+</view>

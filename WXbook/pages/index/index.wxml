@@ -1,0 +1,25 @@
+<view class="container">
+  <view class="search-bar">
+    <input placeholder="搜索书名..." bindinput="onSearch" value="{{keyword}}" confirm-type="search"/>
+    <text class="book-count">{{filteredBooks.length}}本</text>
+    <text class="help-btn" bindtap="openHelp">?</text>
+  </view>
+
+  <view class="shelf" wx:if="{{filteredBooks.length > 0}}">
+    <view class="book-card" wx:for="{{filteredBooks}}" wx:key="id" bindtap="openBook" data-id="{{item.id}}" bindlongpress="showMenu" data-id="{{item.id}}">
+      <view class="book-cover"><text class="cover-title">{{item.title[0] || '书'}}</text></view>
+      <view class="book-info">
+        <text class="book-title">{{item.title}}</text>
+        <text class="book-meta">{{item.totalChars}}字 · {{item.progress || 0}}%</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="empty" wx:if="{{filteredBooks.length === 0}}">
+    <text class="empty-icon">📚</text>
+    <text class="empty-text">书架空空如也</text>
+    <text class="empty-hint">点击右下角 + 号导入 TXT 书籍</text>
+  </view>
+
+  <view class="fab" bindtap="chooseFile"><text class="fab-icon">+</text></view>
+</view>

@@ -1,0 +1,7 @@
+.help-page { height:100vh; padding:20rpx 30rpx; box-sizing:border-box; background:#f5f5f5; }
+.section { background:#fff; border-radius:16rpx; padding:30rpx; margin-bottom:20rpx; box-shadow:0 2rpx 10rpx rgba(0,0,0,0.04); }
+.section-title { font-size:30rpx; font-weight:bold; color:#333; margin-bottom:16rpx; }
+.section-body { display:flex; flex-direction:column; gap:10rpx; }
+.section-body text { font-size:26rpx; color:#666; line-height:1.8; }
+.footer { text-align:center; padding:40rpx 0 80rpx; }
+.footer text { font-size:24rpx; color:#bbb; }
